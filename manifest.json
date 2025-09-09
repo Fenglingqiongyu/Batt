@@ -1,0 +1,25 @@
+{
+"manifest_version": 3,
+"name": "战地小助手辅助脚本",
+"description": "帮助您更好的完成图章开发",
+"version": "1.3",
+"content_security_policy": {
+ "extension_pages": "script-src 'self' ; object-src 'self'"
+},
+"icons": {
+"128": "/images/icon.png"
+},
+"action": {
+	"default_icon":"/images/icon.png",
+	"default_title":"测试的小标题"
+},
+ "content_scripts":[
+        {
+            "js": ["emblems_JS_MV3.js"],
+            "matches": [ "https://companion-api.battlefield.com/companion/*","https://companion.battlefield.com/companion/*"],
+            "run_at": "document_start"
+        }],
+
+"permissions": ["https://companion-api.battlefield.com/companion/*","https://companion.battlefield.com/companion/*"],
+"permissions": ["activeTab"]
+}
